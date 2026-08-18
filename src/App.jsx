@@ -1,34 +1,42 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { ScrollSmoother, ScrollTrigger } from "gsap/all"
+import gsap from "gsap"
+import { useGSAP } from "@gsap/react"
 
-function App() {
-  const [count, setCount] = useState(0)
+import NavBar from "./components/NavBar"
+import FooterSection from "./sections/FooterSection"
+import HeroSection from "./sections/HeroSection"
+import MessageSection from "./sections/MessageSection"
+import FlavorSection from "./sections/FlavorSection"
+import NutritionSection from "./sections/NutritionSection"
+import BenefitSection from "./sections/BenefitSection"
 
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
+
+const App = () => {
+  useGSAP(() => {
+    ScrollSmoother.create({
+      smooth: 3,
+      effects: true,
+    })
+  })
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <main>
+      <NavBar />
+      <div id='smooth-wrapper'>
+        <div id='smooth-content'>
+          <HeroSection />
+          <MessageSection />
+          <FlavorSection />
+          <NutritionSection />
+
+          <div>
+            <BenefitSection />
+          </div>
+
+          <FooterSection />
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </main>
   )
 }
 
